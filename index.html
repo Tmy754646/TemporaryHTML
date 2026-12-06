@@ -297,7 +297,8 @@ td.none{background:repeating-linear-gradient(135deg,var(--soft) 0 6px,transparen
 .fen b{font-weight:600;margin-right:3px}
 .feb{display:flex;align-items:center;gap:8px;margin-top:4px}
 .feb i{display:block;height:10px;min-width:2px;background:var(--pri);border-radius:0 4px 4px 0}
-.feb span{font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* значение прижато к правому краю блока: числа стоят в одну колонку */
+.feb span{margin-left:auto;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .fcmore{margin-top:10px}
 .fct{font-size:13px}
 .fct th,.fct td{white-space:nowrap}
@@ -1048,7 +1049,8 @@ $('#fct2').textContent='Вклад аппаратуры в '+fcS.yr+' г.';
 $('#fceqn').textContent=fcMeas()+', шт.; позиции без потребления в срезе не показаны.';
 const rows=FC.EQ.filter(e=>R.eq.has(e.id)).map(e=>({e,v:R.eq.get(e.id)[yi]})).filter(o=>o.v>0).sort((a,b)=>b.v-a.v);
 if(!rows.length){box.innerHTML='<p class="note">В выбранном срезе потребления нет.</p>';return}
-const lim=fcPhone.matches?3:10,mx=rows[0].v,tot=R.tot[yi],show=fcS.more?rows:rows.slice(0,lim);
+/* видимых позиций: телефон 3, компьютер 5; остальные под кнопкой «Показать все» */
+const lim=fcPhone.matches?3:5,mx=rows[0].v,tot=R.tot[yi],show=fcS.more?rows:rows.slice(0,lim);
 box.innerHTML=show.map(o=>`<div class="fer" title="${esc(o.e.id+' '+o.e.n+': '+fcPct(o.v/tot)+' среза')}"><div class="fen"><b>${esc(o.e.id)}</b> ${esc(o.e.n)}</div><div class="feb"><i style="width:calc((100% - 96px) * ${(o.v/mx).toFixed(4)})"></i><span>${fcF(o.v)}</span></div></div>`).join('')+(rows.length>lim?`<button type="button" class="fcmore">${fcS.more?'Свернуть до '+lim:'Показать все ('+rows.length+')'}</button>`:'');
 }
 function fcTable(){
@@ -1088,7 +1090,7 @@ $('#'+id).querySelector('.fddp').innerHTML=h;
 }
 if(!FC)$('#t-fc').hidden=true;
 else{
-$('#fcsrc').textContent=`Прогноз годового потребления микросхем с КД (корнем доверия) в ${fcY0}-${fcYL} гг.`;
+$('#fcsrc').textContent=`Прогноз потребления микросхем с КД в ${fcY0}-${fcYL} гг.`;
 $('#fccat').innerHTML=FC.CAT.map(([c,t])=>`<button type="button" data-fc="${c}" aria-pressed="true" title="${esc('Категория '+c+': '+t)}">${c}</button>`).join('');
 fcDd('fdmt',FC.MT.map(m=>({id:m.id,n:m.id+' '+m.n,d:m.d,x:m.x})));
 fcDd('fdeq',FC.EQ.map(e=>({id:e.id,n:e.id+' '+e.n,x:e.x,g:e.s})),{a:'АСУ ТП (А1-А20)',o:'Отраслевые изделия (А21-А29)'});
