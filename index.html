@@ -68,7 +68,8 @@ input[type=range]{width:100%;accent-color:#ff9a3d;height:28px;margin:0}
 mark.nw{background:#ffd2a6;color:#15264d;padding:0 3px;border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .chips li.nw{background:#ffd2a6;border-color:#ffd2a6;color:#15264d}
 .next b{white-space:nowrap}
-.tabs{display:flex;gap:4px;border-bottom:2px solid var(--ink);margin:0 auto;max-width:1720px;overflow-x:auto}
+/* overflow-y:hidden: кнопки вкладок на 2 px выше строки (margin-bottom:-2px), и на телефоне строка прокручивалась вверх-вниз под пальцем вместо страницы */
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--ink);margin:0 auto;max-width:1720px;overflow-x:auto;overflow-y:hidden}
 .tabs button{flex:none;border:0;background:none;padding:12px 18px;min-height:48px;cursor:pointer;font-weight:600;font-size:15px;white-space:nowrap;border-bottom:4px solid transparent;margin-bottom:-2px;color:var(--mute);border-radius:4px 4px 0 0}
 .tabs button:hover{color:var(--ink);background:var(--soft)}
 .tabs button[aria-selected=true]{background:var(--pri);color:var(--onpri);border-bottom-color:var(--acc)}
@@ -235,6 +236,7 @@ td.none{background:repeating-linear-gradient(135deg,var(--soft) 0 6px,transparen
 /* плашка «Проект»: белый текст на красном, контраст 5,2:1 */
 .fcdraft{margin:0;padding:6px 12px;background:#d71920;color:#fff;font-size:14px;font-weight:600;line-height:1.35}
 .fcf{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin:0 0 18px}
+.fcfb{display:none}
 .fcfi{display:flex;flex-direction:column;gap:4px;position:relative}
 .fcl{font-size:12.5px;font-weight:600;color:var(--mute)}
 .fcf .seg button{min-width:44px;padding:0 10px}
@@ -313,7 +315,82 @@ td.none{background:repeating-linear-gradient(135deg,var(--soft) 0 6px,transparen
 .fcn ul,.fcn ol{margin:0 0 10px;padding-left:1.2em}
 .fcn li{margin:0 0 5px}
 .fcab{grid-column:1/-1;margin:0;color:var(--mute)}
+.fcnt{display:block;width:100%;margin:0;padding:0;border:0;background:none;text-align:left;cursor:default}
+.fcab .fcnt{display:inline;width:auto}
 @media(max-width:1199px){.fcg,.fcn{grid-template-columns:minmax(0,1fr)}}
+/* телефон (до 700 px), вкладка прогноза: фильтры в сетку из двух колонок (показатель и сброс; сегмент; категории и тип микросхемы; техпроцесс и аппаратура), три плитки в одну строку, переключатель разбивки 2×2, узкая закрепленная колонка таблицы с единицей под названием */
+@media(max-width:700px){
+.fc{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.fchd{gap:8px;margin:0 0 14px}
+.fcsrc{font-size:13.5px;line-height:1.4}
+.fcdraft{font-size:13px;padding:5px 10px}
+.fcf{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 12px;align-items:end;margin:0 0 18px}
+.fcf>:nth-child(1){grid-area:1/1}
+.fcf>#fcrst{grid-area:1/2}
+.fcf>:nth-child(2){grid-area:2/1/3/3}
+.fcf>:nth-child(3){grid-area:3/1}
+.fcf>:nth-child(5){grid-area:3/2}
+.fcf>:nth-child(4){grid-area:4/1}
+.fcf>:nth-child(6){grid-area:4/2}
+.fcl{font-size:12px;line-height:1.25}
+.fcf .seg button{padding:0 8px}
+.fdd>summary{justify-content:space-between;gap:6px;padding:0 8px}
+.fcrst{padding:0 8px}
+.fck{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 20px}
+.fckt{padding-top:6px}
+.fckt span,.fckt small{font-size:11.5px;line-height:1.3}
+.fckt b{font-size:clamp(19px,5.8vw,24px);white-space:nowrap;margin:3px 0 2px}
+.fcc{margin:0 0 22px}
+.fch{gap:8px}
+.fch h2{font-size:16px}
+.fch .seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;overflow:visible}
+.fch .seg button{min-height:40px;padding:0 6px;font-size:13.5px}
+.fch .seg button:nth-child(3){border-left:2px solid var(--ink)}
+.fch .seg button:nth-child(3)[aria-pressed=true]{border-left-color:var(--pri)}
+.fch .seg button:nth-child(n+3){border-top:0}
+.fclg{font-size:12.5px;gap:3px 12px}
+.fctip{position:static;width:auto;min-width:0;max-width:none;margin:8px 0 0;box-shadow:none;font-size:12.5px}
+.fctv b{font-size:14px}
+.fen{font-size:13px}
+.fct{font-size:12px}
+.fct th,.fct td{padding:6px 5px}
+.fct thead th{font-size:12px}
+.fct thead th:first-child,.fct tbody th{min-width:150px;white-space:normal;box-shadow:inset -1px 0 0 var(--line)}
+.fct .frw{flex-direction:column;align-items:flex-start;gap:1px}
+.fct thead th:last-child{white-space:normal;min-width:64px}
+}
+/* телефон в любой ориентации (узкий или низкий экран): сверху график, под ним плитки, затем кнопка «Фильтры» (фильтры свернуты), аппаратура, таблица, пояснения (свернуты по разделам) */
+@media(max-width:700px),(max-height:500px){
+#v-fc .wrap{display:flex;flex-direction:column}
+.fcg{display:contents}
+.fchd{order:1}
+.fcg>.fcc:first-child{order:2}
+.fck{order:3}
+.fcfb{order:4}
+.fcf{order:5}
+.fcg>.fcc:last-child{order:6}
+#v-fc .wrap>.fcc{order:7}
+.fcn{order:8}
+.fcfb{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;margin:0 0 22px;padding:0 12px;border:2px solid var(--ink);background:var(--bg);cursor:pointer;font-size:15px;font-weight:600;text-align:left}
+.fcfb small{flex:1;font-size:13px;font-weight:400;color:var(--mute)}
+.fcfb::after{content:"▾";color:var(--acc)}
+.fcfb[aria-expanded=true]{margin-bottom:14px}
+.fcfb[aria-expanded=true]::after{content:"▴"}
+.fcfb.chg{border-color:var(--acc)}
+.fcf{margin:0 0 24px}
+.fcf.shut{display:none}
+.fcn{display:block;border-bottom:1.5px solid var(--ink)}
+.fcns{border-top:1.5px solid var(--ink)}
+.fcn h3{margin:0;padding:0;border:0}
+.fcnt,.fcab .fcnt{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;cursor:pointer}
+.fcab .fcnt{font:700 14px/1.2 'Space Grotesk',Inter,sans-serif;color:var(--ink)}
+.fcnt::after{content:"▾";color:var(--acc);font-family:Inter,sans-serif}
+.fcns:not(.shut) .fcnt::after{content:"▴"}
+.fcab .fcnc{display:none}
+.fcab>.fcnb{display:block}
+.fcnb{padding:2px 0 10px}
+.fcns.shut>.fcnb{display:none}
+}
 [hidden]{display:none!important}
 @media(max-width:1399px){
 .hg{grid-template-columns:minmax(0,1fr)}
@@ -436,7 +513,8 @@ body:not(.navvis) .card{display:none}
 <section class="band fc" id="v-fc" role="tabpanel" aria-labelledby="t-fc">
 <div class="wrap">
 <div class="fchd"><p class="fcsrc" id="fcsrc"></p><p class="fcdraft">Проект. Данные могут уточняться.</p></div>
-<div class="fcf" role="group" aria-label="Фильтры прогноза">
+<button type="button" class="fcfb" id="fcfb" aria-expanded="false" aria-controls="fcf">Фильтры<small id="fcfbn"></small></button>
+<div class="fcf shut" id="fcf" role="group" aria-label="Фильтры прогноза">
 <div class="fcfi"><span class="fcl">Показатель</span><div class="seg" role="group" aria-label="Показатель"><button type="button" data-fm="ch" aria-pressed="true">Микросхемы</button><button type="button" data-fm="wf" aria-pressed="false">Пластины</button></div></div>
 <div class="fcfi"><span class="fcl">Сегмент</span><div class="seg" role="group" aria-label="Сегмент"><button type="button" data-fsg="a" aria-pressed="true">АСУ ТП</button><button type="button" data-fsg="o" aria-pressed="true">Отраслевые изделия</button></div></div>
 <div class="fcfi"><span class="fcl">Категории КД</span><div class="seg" role="group" aria-label="Категории КД" id="fccat"></div></div>
@@ -901,6 +979,8 @@ for(let y=0;y<fcN;y++){const v=v0*ix[y];a[y]+=v;ev[y]+=v;tot[y]+=v}
 return {ser,eq,tot};
 }
 /*}fc-core*/
+/* телефон в любой ориентации, как в CSS: узкий (до 700 px) или низкий (до 500 px) экран */
+const fcPhone=matchMedia('(max-width:700px),(max-height:500px)');
 const fcPlot=$('#fcplot'),fcSvg=$('#fcsvg'),fcTip=$('#fctip');
 let fcR=null,fcL={ml:0,slot:0,W:0},fcHi=-1;
 const fcNice=max=>{if(!(max>0))return {top:1,step:.25};const raw=max/4,p=Math.pow(10,Math.floor(Math.log10(raw))),f=raw/p,step=(f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*p;return {top:Math.ceil(max/step-1e-9)*step,step}};
@@ -910,7 +990,8 @@ const W=Math.floor(fcPlot.clientWidth);if(!W||!fcR)return;
 fcTipHide();
 const R=fcR,S=fcSer().filter(s=>R.ser.has(s.k)&&R.ser.get(s.k).some(v=>v>0));
 $('#fclg').innerHTML=S.length>1?S.map(s=>`<span><i style="background:${s.c}"></i>${esc(s.n)}</span>`).join(''):'';
-const max=Math.max(...R.tot),H=W<600?290:350,mt=28,mb=30;
+/* низкий экран (телефон в альбомной ориентации): график ниже, чтобы помещался целиком */
+const max=Math.max(...R.tot),H=innerHeight<=500?250:W<600?290:350,mt=28,mb=30;
 let g='';
 if(!(max>0)){fcSvg.setAttribute('viewBox',`0 0 ${W} ${H}`);fcSvg.setAttribute('height',H);fcSvg.innerHTML=`<text class="fcmsg" x="${W/2}" y="${H/2}" text-anchor="middle">В выбранном срезе потребления нет</text>`;fcL={ml:0,slot:0,W};return}
 const {top,step}=fcNice(max);const ticks=[];for(let k=0;k*step<=top+step/2;k++)ticks.push(k*step);
@@ -951,12 +1032,15 @@ const cx=fcL.ml+(i+.5)*fcL.slot,tw=fcTip.offsetWidth;let left=cx+20;if(left+tw>f
 fcTip.style.left=left+'px';fcTip.style.top='6px';
 fcSvg.querySelectorAll('.fcband').forEach(b=>b.classList.toggle('hov',+b.dataset.b===i));
 }
+const fcTipFix=()=>getComputedStyle(fcTip).position==='static';
 function fcTipHide(){fcHi=-1;fcTip.hidden=true;fcSvg.querySelectorAll('.fcband.hov').forEach(b=>b.classList.remove('hov'))}
-function fcYear(i,kb){fcS.yr=fcY0+i;renderFc();if(kb){const h=fcSvg.querySelector(`.fchit[data-i="${i}"]`);if(h)h.focus()}fcTipShow(i)}
+/* таблица шире экрана (телефон): прокрутить ее так, чтобы выбранный год был виден рядом с закрепленной колонкой */
+function fcTableShow(){const sc=$('#fctb').parentElement,c=sc.querySelector('thead th.on');if(!c||sc.scrollWidth<=sc.clientWidth)return;const l=c.offsetLeft-sc.querySelector('thead th').offsetWidth,r=c.offsetLeft+c.offsetWidth-sc.clientWidth;if(sc.scrollLeft>l)sc.scrollLeft=l;else if(sc.scrollLeft<r)sc.scrollLeft=r}
+function fcYear(i,kb){fcS.yr=fcY0+i;renderFc();fcTableShow();if(kb){const h=fcSvg.querySelector(`.fchit[data-i="${i}"]`);if(h)h.focus()}fcTipShow(i)}
 function fcKpi(){
 const t=fcR.tot,a=t[0],b=t[fcN-1],u=fcS.m==='ch'?'шт. микросхем с КД в год':'шт. пластин 200 мм в год';
 const tile=(l,v,s)=>`<div class="fckt"><span>${esc(l)}</span><b>${esc(v)}</b><small>${esc(s)}</small></div>`;
-$('#fck').innerHTML=tile(fcY0+' г., база',fcF(a),u)+tile(fcYL+' г.',fcF(b),a>0?(b>=a?'+':'')+fcPct(b/a-1)+' к '+fcY0+' г.':'')+tile('CAGR '+fcY0+'-'+fcYL,fcCg(t)||'н/д','среднегодовой темп; рост с 2028 г.');
+$('#fck').innerHTML=tile(fcY0+'\u00a0г., база',fcF(a),u)+tile(fcYL+'\u00a0г.',fcF(b),a>0?(b>=a?'+':'')+fcPct(b/a-1)+' к '+fcY0+'\u00a0г.':'')+tile('CAGR '+fcY0+'-'+fcYL,fcCg(t)||'н/д','среднегодовой темп; рост с 2028\u00a0г.');
 }
 function fcEq(){
 const R=fcR,yi=fcS.yr-fcY0,box=$('#fceq');
@@ -964,8 +1048,8 @@ $('#fct2').textContent='Вклад аппаратуры в '+fcS.yr+' г.';
 $('#fceqn').textContent=fcMeas()+', шт.; позиции без потребления в срезе не показаны.';
 const rows=FC.EQ.filter(e=>R.eq.has(e.id)).map(e=>({e,v:R.eq.get(e.id)[yi]})).filter(o=>o.v>0).sort((a,b)=>b.v-a.v);
 if(!rows.length){box.innerHTML='<p class="note">В выбранном срезе потребления нет.</p>';return}
-const mx=rows[0].v,tot=R.tot[yi],show=fcS.more?rows:rows.slice(0,10);
-box.innerHTML=show.map(o=>`<div class="fer" title="${esc(o.e.id+' '+o.e.n+': '+fcPct(o.v/tot)+' среза')}"><div class="fen"><b>${esc(o.e.id)}</b> ${esc(o.e.n)}</div><div class="feb"><i style="width:calc((100% - 96px) * ${(o.v/mx).toFixed(4)})"></i><span>${fcF(o.v)}</span></div></div>`).join('')+(rows.length>10?`<button type="button" class="fcmore">${fcS.more?'Свернуть до 10':'Показать все ('+rows.length+')'}</button>`:'');
+const lim=fcPhone.matches?3:10,mx=rows[0].v,tot=R.tot[yi],show=fcS.more?rows:rows.slice(0,lim);
+box.innerHTML=show.map(o=>`<div class="fer" title="${esc(o.e.id+' '+o.e.n+': '+fcPct(o.v/tot)+' среза')}"><div class="fen"><b>${esc(o.e.id)}</b> ${esc(o.e.n)}</div><div class="feb"><i style="width:calc((100% - 96px) * ${(o.v/mx).toFixed(4)})"></i><span>${fcF(o.v)}</span></div></div>`).join('')+(rows.length>lim?`<button type="button" class="fcmore">${fcS.more?'Свернуть до '+lim:'Показать все ('+rows.length+')'}</button>`:'');
 }
 function fcTable(){
 const R=fcR,yi=fcS.yr-fcY0,z=new Array(fcN).fill(0);
@@ -976,6 +1060,7 @@ $('#fct3').textContent=fcMeas()+' '+FBT[fcS.br]+' в год';
 $('#fctb').innerHTML=`<thead><tr><th><div class="frw"><span>${esc(FBR[fcS.br])}</span><small>единица</small></div></th>${fcYrs.map((y,i)=>`<th${i===yi?' class="on"':''}>${y}</th>`).join('')}<th>CAGR ${fcY0}-${fcYL}</th></tr></thead><tbody>`+rows.map(r=>{const g=fcG(r.a);return `<tr${r.t?' class="tt"':''}><th><div class="frw"><span>${r.c?`<i class="fsw" style="background:${r.c}"></i>`:''}${esc(r.n)}</span><small>${un(g.k)}</small></div></th>${r.a.map((v,i)=>`<td${i===yi?' class="on"':''}>${g.n(v)}</td>`).join('')}<td>${fcCg(r.a)}</td></tr>`}).join('')+'</tbody>';
 }
 function fcSync(){
+{const d=fcDef(),ch=['seg','cat','nd','mt','eq'].filter(k=>fcS[k].size!==d[k].size||[...d[k]].some(x=>!fcS[k].has(x))).length;$('#fcfbn').textContent=ch?'изменено: '+ch:'';$('#fcfb').classList.toggle('chg',ch>0)}
 document.querySelectorAll('[data-fm]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.fm===fcS.m)));
 document.querySelectorAll('[data-fsg]').forEach(b=>b.setAttribute('aria-pressed',String(fcS.seg.has(b.dataset.fsg))));
 document.querySelectorAll('[data-fc]').forEach(b=>b.setAttribute('aria-pressed',String(fcS.cat.has(+b.dataset.fc))));
@@ -1009,7 +1094,9 @@ fcDd('fdmt',FC.MT.map(m=>({id:m.id,n:m.id+' '+m.n,d:m.d,x:m.x})));
 fcDd('fdeq',FC.EQ.map(e=>({id:e.id,n:e.id+' '+e.n,x:e.x,g:e.s})),{a:'АСУ ТП (А1-А20)',o:'Отраслевые изделия (А21-А29)'});
 $('#fcnd').innerHTML=FC.ND.map(d=>`<button type="button" data-fnd="${esc(d)}" aria-pressed="true" title="${esc(FCN[d]||d)}">${esc(FCNB[d]||d)}</button>`).join('');
 const li=a=>a.map(t=>`<li>${esc(t)}</li>`).join('');
-$('#fcn').innerHTML=`<div><h3>Шкала категорий КД</h3><ol>${FC.CAT.map(([c,t])=>`<li><i class="fsw" style="background:var(--fk${c})"></i>${esc(t)}</li>`).join('')}</ol></div><div><h3>Методика расчета</h3><ol>${FC.NT.calc.map(([h,t])=>`<li><b>${esc(h)}.</b> ${esc(t)}</li>`).join('')}</ol></div><div><h3>Не учтено в прогнозе</h3><ul>${li(FC.NT.miss)}</ul></div><p class="fcab">Обозначения: КД: корень доверия; АСУ ТП: автоматизированные системы управления технологическими процессами; КИИ: критическая информационная инфраструктура; ЗОКИИ: значимые объекты КИИ; СКЗИ: средство криптографической защиты информации; МК: микроконтроллер; БАС: беспилотные авиационные системы; ПП: постановление Правительства; CAGR: среднегодовой темп роста.</p>`;
+/* разделы пояснений: на телефоне свернуты, заголовок раскрывает раздел; на компьютере выглядят как раньше */
+const sec=(t,b)=>`<div class="fcns shut"><h3><button type="button" class="fcnt" aria-expanded="false">${esc(t)}</button></h3><div class="fcnb">${b}</div></div>`;
+$('#fcn').innerHTML=sec('Шкала категорий КД',`<ol>${FC.CAT.map(([c,t])=>`<li><i class="fsw" style="background:var(--fk${c})"></i>${esc(t)}</li>`).join('')}</ol>`)+sec('Методика расчета',`<ol>${FC.NT.calc.map(([h,t])=>`<li><b>${esc(h)}.</b> ${esc(t)}</li>`).join('')}</ol>`)+sec('Не учтено в прогнозе',`<ul>${li(FC.NT.miss)}</ul>`)+`<p class="fcab fcns shut"><button type="button" class="fcnt" aria-expanded="false">Обозначения</button><span class="fcnc">: </span><span class="fcnb">КД: корень доверия; АСУ ТП: автоматизированные системы управления технологическими процессами; КИИ: критическая информационная инфраструктура; ЗОКИИ: значимые объекты КИИ; СКЗИ: средство криптографической защиты информации; МК: микроконтроллер; БАС: беспилотные авиационные системы; ПП: постановление Правительства; CAGR: среднегодовой темп роста.</span></p>`;
 $('#v-fc').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
 if(b.dataset.fm){fcS.m=b.dataset.fm;renderFc()}
 else if(b.dataset.fsg){const g=b.dataset.fsg;fcS.seg.has(g)?fcS.seg.delete(g):fcS.seg.add(g);renderFc()}
@@ -1018,22 +1105,27 @@ else if(b.dataset.fnd){const d=b.dataset.fnd;fcS.nd.has(d)?fcS.nd.delete(d):fcS.
 else if(b.dataset.fb){fcS.br=b.dataset.fb;renderFc()}
 else if(b.classList.contains('fcmore')){fcS.more=!fcS.more;fcEq()}
 else if(b.id==='fcrst'){Object.assign(fcS,fcDef());renderFc()}
+else if(b.id==='fcfb'){const f=$('#fcf'),o=f.classList.toggle('shut');b.setAttribute('aria-expanded',String(!o));if(!o)f.scrollIntoView({block:'nearest'})}
+else if(b.classList.contains('fcnt')){const o=b.closest('.fcns').classList.toggle('shut');b.setAttribute('aria-expanded',String(!o))}
 });
 document.querySelectorAll('#v-fc .fdd').forEach(d=>{
 const set=()=>fcS[d.dataset.k];
 d.addEventListener('change',ev=>{const l=ev.target.closest('label[data-v]');if(!l)return;ev.target.checked?set().add(l.dataset.v):set().delete(l.dataset.v);renderFc()});
 d.addEventListener('click',ev=>{const b=ev.target.closest('[data-all]');if(!b)return;d.querySelectorAll('label[data-v]').forEach(l=>{if(l.hidden||l.querySelector('input').disabled)return;b.dataset.all==='1'?set().add(l.dataset.v):set().delete(l.dataset.v)});renderFc()});
-d.addEventListener('toggle',()=>{if(!d.open)return;document.querySelectorAll('#v-fc .fdd[open]').forEach(o=>{if(o!==d)o.open=false});const p=d.querySelector('.fddp');p.style.left='0';const r=p.getBoundingClientRect();if(r.right>innerWidth-8)p.style.left=Math.round(innerWidth-8-r.right)+'px'});
+d.addEventListener('toggle',()=>{if(!d.open)return;document.querySelectorAll('#v-fc .fdd[open]').forEach(o=>{if(o!==d)o.open=false});const p=d.querySelector('.fddp');p.style.left='0';const r=p.getBoundingClientRect(),vw=document.documentElement.clientWidth;/* ширина окна по корневому элементу: на телефоне innerWidth растет вместе с выступающим списком */if(r.right>vw-8)p.style.left=Math.round(vw-8-r.right)+'px'});
 });
-document.addEventListener('pointerdown',ev=>{if(!ev.target.closest('#v-fc .fdd'))document.querySelectorAll('#v-fc .fdd[open]').forEach(o=>{o.open=false});if(fcHi>=0&&!ev.target.closest('#fcsvg'))fcTipHide()});
+document.addEventListener('pointerdown',ev=>{if(!ev.target.closest('#v-fc .fdd'))document.querySelectorAll('#v-fc .fdd[open]').forEach(o=>{o.open=false});if(fcHi>=0&&!ev.target.closest('#fcsvg')&&!fcTipFix())fcTipHide()});
 document.addEventListener('keydown',ev=>{if(ev.key!=='Escape')return;document.querySelectorAll('#v-fc .fdd[open]').forEach(o=>{o.open=false;o.querySelector('summary').focus()})});
-fcSvg.addEventListener('pointermove',ev=>{const h=ev.target.closest('.fchit');if(!h){if(fcHi>=0)fcTipHide();return}const i=+h.dataset.i;if(i!==fcHi)fcTipShow(i)});
-fcSvg.addEventListener('pointerleave',fcTipHide);
+/* телефон: подсказка стоит под графиком (fcTipFix) и не прячется от касаний вне графика, иначе страница прыгает в начале прокрутки; наведение только мышью */
+fcSvg.addEventListener('pointermove',ev=>{if(ev.pointerType!=='mouse')return;const h=ev.target.closest('.fchit');if(!h){if(fcHi>=0)fcTipHide();return}const i=+h.dataset.i;if(i!==fcHi)fcTipShow(i)});
+fcSvg.addEventListener('pointerleave',ev=>{if(ev.pointerType==='mouse')fcTipHide()});
 fcSvg.addEventListener('click',ev=>{const h=ev.target.closest('.fchit');if(h)fcYear(+h.dataset.i,false)});
 fcSvg.addEventListener('focusin',ev=>{const h=ev.target.closest('.fchit');if(h)fcTipShow(+h.dataset.i)});
 fcSvg.addEventListener('focusout',fcTipHide);
 fcSvg.addEventListener('keydown',ev=>{const h=ev.target.closest('.fchit');if(h&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();fcYear(+h.dataset.i,true)}});
-new ResizeObserver(()=>{if(st.tab==='fc')fcChart()}).observe(fcPlot);
+/* перерисовка только при смене ширины: высота блока меняется и от подсказки под графиком на телефоне */
+new ResizeObserver(()=>{if(st.tab==='fc'&&Math.floor(fcPlot.clientWidth)!==fcL.W)fcChart()}).observe(fcPlot);
+fcPhone.addEventListener('change',()=>{if(st.tab==='fc'&&fcR)fcEq()});
 }
 
 /* запуск */
