@@ -10,7 +10,7 @@
 <style>
 /* VOICE work: инструмент аналитика, плотный и точный
    IDEA монтажная схема: колонки клемм, выбранная сущность горит, проводники ведут к связанным
-   PICTURE семь колонок сущностей с проводниками от выбранной и карточка рядом; вкладки: вложенность контуров и матрица покрытия
+   PICTURE семь колонок сущностей с проводниками от выбранной и карточка рядом; вкладки: потребление микросхем с КД (первая, дашборд прогноза 2026-2036), навигатор, вложенность контуров, матрица покрытия
    COLOUR белый фон, темно-синий текст, синяя полоса шапки #1b3e92, синий для выбранного и обязательных связей, оранжевый #e06d08 для связанного и акцентов; ночь #0c1220
    TYPE Space Grotesk 700 + Inter
    LAYOUT шапка: вывод слева, дата и счетчики справа; навигатор во всю ширину, карточка справа; на телефоне колонки стопкой, карточка снизу */
@@ -68,9 +68,10 @@ input[type=range]{width:100%;accent-color:#ff9a3d;height:28px;margin:0}
 mark.nw{background:#ffd2a6;color:#15264d;padding:0 3px;border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .chips li.nw{background:#ffd2a6;border-color:#ffd2a6;color:#15264d}
 .next b{white-space:nowrap}
-.tabs{display:flex;gap:0;border-bottom:2px solid var(--ink);margin:0 auto;max-width:1720px;overflow-x:auto}
-.tabs button{flex:none;border:0;background:none;padding:12px 18px;min-height:48px;cursor:pointer;font-weight:600;font-size:15px;white-space:nowrap;border-bottom:4px solid transparent;margin-bottom:-2px}
-.tabs button[aria-selected=true]{border-bottom-color:var(--acc)}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--ink);margin:0 auto;max-width:1720px;overflow-x:auto}
+.tabs button{flex:none;border:0;background:none;padding:12px 18px;min-height:48px;cursor:pointer;font-weight:600;font-size:15px;white-space:nowrap;border-bottom:4px solid transparent;margin-bottom:-2px;color:var(--mute);border-radius:4px 4px 0 0}
+.tabs button:hover{color:var(--ink);background:var(--soft)}
+.tabs button[aria-selected=true]{background:var(--pri);color:var(--onpri);border-bottom-color:var(--acc)}
 .tb{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:0 0 14px}
 .srch{position:relative;flex:0 1 300px}
 .srch input{width:100%;font:inherit;font-size:16px;min-height:44px;padding:0 12px;border:2px solid var(--ink);background:var(--bg);color:var(--ink)}
@@ -227,6 +228,88 @@ td.none{background:repeating-linear-gradient(135deg,var(--soft) 0 6px,transparen
 .fig svg.sm text{font-size:11px;stroke-width:3px}
 .fig svg.sm text.uv{font-size:12px}
 #mx thead th:first-child,#mx tbody th{position:sticky;left:0;background:var(--bg);z-index:1}
+/* вкладка «Потребление микросхем с КД». Цвета рядов проверены валидатором палитры: категории КД и диапазоны техпроцесса: порядковая шкала одного тона (светлая и темная тема); сегменты и типы микросхем: 8 категориальных цветов в фиксированном порядке */
+.fc{--fk1:light-dark(#0e3d7e,#b6d5f8);--fk2:light-dark(#1b64be,#6aabf1);--fk3:light-dark(#338ced,#257de0);--fk4:light-dark(#84b9f3,#1757ac);--fm1:light-dark(#257de0,#338ced);--fm2:light-dark(#f47230,#e76624);--fm3:light-dark(#00b894,#00a888);--fm4:light-dark(#f2a600,#d28e05);--fm5:light-dark(#ee7fac,#e24d8b);--fm6:light-dark(#008a17,#0aac23);--fm7:light-dark(#6a4ce2,#9887ef);--fm8:light-dark(#ec4647,#eb6263)}
+.fcsrc{margin:0 0 16px;font-size:14px;color:var(--mute);max-width:120ch}
+.fcf{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:flex-end;margin:0 0 18px}
+.fcfi{display:flex;flex-direction:column;gap:4px;position:relative}
+.fcl{font-size:12.5px;font-weight:600;color:var(--mute)}
+.fcf .seg button{min-width:44px}
+.fdd>summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border:2px solid var(--ink);background:var(--bg);cursor:pointer;font-size:14px;white-space:nowrap}
+.fdd>summary::-webkit-details-marker{display:none}
+.fdd>summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.fdd>summary::after{content:"▾";color:var(--acc)}
+.fdd[open]>summary::after{content:"▴"}
+.fddp{position:absolute;left:0;top:100%;z-index:35;margin-top:4px;background:var(--bg);border:2px solid var(--ink);padding:8px 12px 10px;width:max-content;min-width:240px;max-width:min(460px,92vw);max-height:62vh;overflow:auto;box-shadow:0 8px 24px rgba(12,18,32,.18)}
+.fddb{display:flex;gap:8px;margin:0 0 4px}
+.fddb button,.fcmore{min-height:36px;padding:0 10px;border:1.5px solid var(--ink);background:var(--bg);cursor:pointer;font-size:13px}
+.fcrst{min-height:44px;padding:0 12px;border:1.5px solid var(--ink);background:var(--bg);cursor:pointer;font-size:14px}
+.fddp h4{margin:10px 0 0;font-size:12.5px;color:var(--mute);font-weight:600}
+.fddp label{display:grid;grid-template-columns:20px minmax(0,1fr);gap:1px 8px;align-items:start;padding:6px 0;font-size:14px;line-height:1.35;cursor:pointer;border-bottom:1px solid var(--line)}
+.fddp input{width:18px;height:18px;margin:1px 0 0;accent-color:var(--pri)}
+.fddp small{grid-column:2;color:var(--mute);font-size:12px;line-height:1.35}
+.fddp label.dis{cursor:default;color:var(--mute)}
+.fck{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px 28px;margin:0 0 22px;max-width:960px}
+.fckt{border-top:2px solid var(--ink);padding-top:8px}
+.fckt span{display:block;font-size:13px;color:var(--mute)}
+.fckt b{display:block;font:700 clamp(26px,2.6vw,34px)/1.1 'Space Grotesk',Inter,sans-serif;margin:4px 0 2px}
+.fckt small{display:block;font-size:12.5px;color:var(--mute)}
+.fcg{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:28px 40px;align-items:start}
+.fcc{margin:0 0 26px;min-width:0}
+.fch{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin:0 0 8px}
+.fch h2{font:700 18px/1.25 'Space Grotesk',Inter,sans-serif;margin:0}
+.fch .seg{overflow-x:auto;max-width:100%}
+.fch .seg button{flex:none}
+.fclg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;margin:0 0 4px;min-height:20px}
+.fclg span{display:inline-flex;align-items:center;gap:6px}
+.fclg i,.fsw{display:inline-block;width:12px;height:12px;border-radius:2px;flex:none}
+.fsw{margin-right:7px;vertical-align:-1px}
+.fcplot{position:relative}
+.fcplot svg{display:block;width:100%;overflow:visible}
+.fcgl{stroke:var(--line);stroke-width:1}
+.fcbl{stroke:var(--mute);stroke-width:1}
+.fcax{font:12px Inter,sans-serif;fill:var(--mute);font-variant-numeric:tabular-nums}
+.fcyr{font:12.5px Inter,sans-serif;fill:var(--mute)}
+.fcyr.on{fill:var(--ink);font-weight:700}
+.fclb{font:600 12.5px Inter,sans-serif;fill:var(--ink)}
+.fcmsg{font:14px Inter,sans-serif;fill:var(--mute)}
+.fcband{fill:transparent}
+.fcband.on{fill:var(--soft)}
+.fcband.hov{fill:var(--hl2)}
+.fchit{fill:transparent;cursor:pointer;outline:none}
+.fchit:focus-visible{stroke:var(--acc);stroke-width:2}
+.fctip{position:absolute;z-index:20;width:max-content;min-width:190px;max-width:min(330px,90%);background:var(--bg);border:1.5px solid var(--ink);padding:8px 10px;font-size:13px;line-height:1.35;pointer-events:none;box-shadow:0 6px 18px rgba(12,18,32,.16)}
+.fctt{font-weight:700}
+.fctv{margin:2px 0 4px}
+.fctv b{font-size:15px;font-variant-numeric:tabular-nums}
+.fctr{display:grid;grid-template-columns:14px auto minmax(0,1fr);gap:0 8px;align-items:baseline;margin-top:3px}
+.fctr i{display:block;width:14px;height:3px;border-radius:2px;align-self:center}
+.fctr b{font-variant-numeric:tabular-nums;text-align:right}
+.fctr span{color:var(--mute)}
+.fer{padding:6px 0;border-bottom:1px solid var(--line)}
+.fen{font-size:13.5px;line-height:1.3}
+.fen b{font-weight:600;margin-right:3px}
+.feb{display:flex;align-items:center;gap:8px;margin-top:4px}
+.feb i{display:block;height:10px;min-width:2px;background:var(--pri);border-radius:0 4px 4px 0}
+.feb span{font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fcmore{margin-top:10px}
+.fct{font-size:13px}
+.fct th,.fct td{white-space:nowrap}
+.fct thead th{min-width:0;text-align:right}
+.fct thead th:first-child{text-align:left}
+.frw{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+.frw small{flex:none;font-size:12px;font-weight:400;color:var(--mute);white-space:nowrap}
+.fct tbody th{min-width:280px;white-space:normal}
+.fct td{text-align:right;font-variant-numeric:tabular-nums}
+.fct .on{background:var(--soft)}
+.fct tr.tt th,.fct tr.tt td{font-weight:700;border-top:1.5px solid var(--ink)}
+.fct thead th:first-child,.fct tbody th{position:sticky;left:0;background:var(--bg);z-index:1}
+.fcn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 32px;font-size:13px;line-height:1.45}
+.fcn h3{font:700 14px/1.2 'Space Grotesk',Inter,sans-serif;margin:0 0 6px;border-bottom:1.5px solid var(--ink);padding-bottom:4px}
+.fcn ul,.fcn ol{margin:0 0 10px;padding-left:1.2em}
+.fcn li{margin:0 0 5px}
+.fcab{grid-column:1/-1;margin:0;color:var(--mute)}
+@media(max-width:1199px){.fcg,.fcn{grid-template-columns:minmax(0,1fr)}}
 [hidden]{display:none!important}
 @media(max-width:1399px){
 .hg{grid-template-columns:minmax(0,1fr)}
@@ -254,7 +337,7 @@ body:not(.navvis) .card{display:none}
 @media(prefers-reduced-motion:no-preference){.e{transition:background .15s,opacity .15s}}
 </style>
 </head>
-<body class="navon">
+<body>
 <header class="band top">
 <div class="wrap hg">
 <div>
@@ -282,14 +365,15 @@ body:not(.navvis) .card{display:none}
 
 <div class="band" style="padding-top:8px;padding-bottom:0">
 <div class="tabs" role="tablist">
-<button role="tab" id="t-nav" aria-selected="true" aria-controls="v-nav">Навигатор связей</button>
+<button role="tab" id="t-fc" aria-selected="true" aria-controls="v-fc">Потребление микросхем с КД</button>
+<button role="tab" id="t-nav" aria-selected="false" aria-controls="v-nav">Навигатор связей</button>
 <button role="tab" id="t-eu" aria-selected="false" aria-controls="v-eu">Вложенность контуров</button>
 <button role="tab" id="t-mx" aria-selected="false" aria-controls="v-mx">Матрица покрытия</button>
 </div>
 </div>
 
 <main>
-<section class="band" id="v-nav" role="tabpanel" aria-labelledby="t-nav">
+<section class="band" id="v-nav" role="tabpanel" aria-labelledby="t-nav" hidden>
 <div class="wrap">
 <div class="tb">
 <div class="srch"><input id="q" type="search" placeholder="Найти: ПП 1912, токен, ГИС…" autocomplete="off" aria-label="Поиск сущности"><div class="qr" id="qr" hidden></div></div>
@@ -341,6 +425,40 @@ body:not(.navvis) .card{display:none}
 <p class="note" style="margin:0 0 10px">Оценки составителя есть только в матрице: в навигаторе такие связи не показаны.</p>
 <div class="scroll"><table id="mx"></table></div>
 <div class="mxi" id="mxi" aria-live="polite"></div>
+</div>
+</section>
+
+<section class="band fc" id="v-fc" role="tabpanel" aria-labelledby="t-fc">
+<div class="wrap">
+<p class="fcsrc" id="fcsrc"></p>
+<div class="fcf" role="group" aria-label="Фильтры прогноза">
+<div class="fcfi"><span class="fcl">Показатель</span><div class="seg" role="group" aria-label="Показатель"><button type="button" data-fm="ch" aria-pressed="true">Микросхемы</button><button type="button" data-fm="wf" aria-pressed="false">Пластины 200 мм</button></div></div>
+<div class="fcfi"><span class="fcl">Сегмент</span><div class="seg" role="group" aria-label="Сегмент"><button type="button" data-fsg="all" aria-pressed="true">Все</button><button type="button" data-fsg="a" aria-pressed="false">АСУ ТП</button><button type="button" data-fsg="o" aria-pressed="false">Отраслевые изделия</button></div></div>
+<div class="fcfi"><span class="fcl">Категории КД</span><div class="seg" role="group" aria-label="Категории КД" id="fccat"></div></div>
+<div class="fcfi"><span class="fcl">Тип микросхемы</span><details class="fdd" id="fdmt" data-k="mt"><summary></summary><div class="fddp"></div></details></div>
+<div class="fcfi"><span class="fcl">Аппаратура</span><details class="fdd" id="fdeq" data-k="eq"><summary></summary><div class="fddp"></div></details></div>
+<div class="fcfi"><span class="fcl">Техпроцесс</span><details class="fdd" id="fdnd" data-k="nd"><summary></summary><div class="fddp"></div></details></div>
+<button type="button" class="fcrst" id="fcrst">Сбросить фильтры</button>
+</div>
+<div class="fck" id="fck"></div>
+<div class="fcg">
+<figure class="fcc">
+<div class="fch"><h2 id="fct1"></h2><div class="seg" role="group" aria-label="Разбивка столбцов"><button type="button" data-fb="cat" aria-pressed="true">Категории КД</button><button type="button" data-fb="seg" aria-pressed="false">Сегменты</button><button type="button" data-fb="mt" aria-pressed="false">Типы микросхем</button><button type="button" data-fb="nd" aria-pressed="false">Техпроцесс</button></div></div>
+<div class="fclg" id="fclg"></div>
+<div class="fcplot" id="fcplot"><svg id="fcsvg" role="group" aria-label="Потребление по годам: столбцы выбирают год"></svg><div class="fctip" id="fctip" hidden></div></div>
+<p class="note">Нажмите на столбец, чтобы выбрать год для списка аппаратуры и выделить его в таблице.</p>
+</figure>
+<figure class="fcc">
+<div class="fch"><h2 id="fct2"></h2></div>
+<p class="note" id="fceqn" style="margin:0 0 6px"></p>
+<div id="fceq"></div>
+</figure>
+</div>
+<figure class="fcc">
+<div class="fch"><h2 id="fct3"></h2></div>
+<div class="scroll"><table class="fct" id="fctb"></table></div>
+</figure>
+<div class="fcn" id="fcn"></div>
 </div>
 </section>
 </main>
@@ -592,15 +710,17 @@ document.addEventListener('pointerdown',ev=>{if(!qr.hidden&&!ev.target.closest('
 /* вкладки */
 function showTab(t){
 st.tab=t;
-[['nav','t-nav','v-nav'],['eu','t-eu','v-eu'],['mx','t-mx','v-mx']].forEach(([k,tb,v])=>{$('#'+tb).setAttribute('aria-selected',String(k===t));$('#'+v).hidden=k!==t});
+[['nav','t-nav','v-nav'],['eu','t-eu','v-eu'],['mx','t-mx','v-mx'],['fc','t-fc','v-fc']].forEach(([k,tb,v])=>{$('#'+tb).setAttribute('aria-selected',String(k===t));$('#'+v).hidden=k!==t});
 document.body.classList.toggle('navon',t==='nav');
 if(t==='nav')requestAnimationFrame(drawWires);
 if(t==='eu')drawEu();
 if(t==='mx')renderMx();
+if(t==='fc')renderFc();
 }
 $('#t-nav').addEventListener('click',()=>showTab('nav'));
 $('#t-eu').addEventListener('click',()=>showTab('eu'));
 $('#t-mx').addEventListener('click',()=>showTab('mx'));
+$('#t-fc').addEventListener('click',()=>showTab('fc'));
 const go=id=>{showTab('nav');select(id,true);window.scrollTo({top:$('#v-nav').offsetTop-8,behavior:'auto'})};
 
 /* вложенность контуров */
@@ -719,6 +839,194 @@ mxi.innerHTML+=`<p class="full" style="margin-top:8px"><b>${esc(empty.t)}.</b> $
 }
 mx.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;if(b.dataset.cell){st.cell=b.dataset.cell.split('|');renderMx();return}if(b.dataset.go)go(b.dataset.go)});
 
+/* потребление микросхем с КД: прогноз 2026-2036 по данным window.KD_FC (лист 10 файла справочников) */
+/*fc-core{*/
+const FC=window.KD_FC;
+const fcN=FC?FC.N:0,fcY0=FC?FC.Y0:0,fcYL=fcY0+fcN-1;
+const fcYrs=Array.from({length:fcN},(_,i)=>fcY0+i);
+const fcIdx=FC?Object.fromEntries(FC.EQ.map(e=>[e.id,fcYrs.map(y=>Math.pow(1+e.g,Math.max(0,y-FC.YF)))])):{};
+const FCN={'менее 28':'менее 28 нм','28-32':'28-32 нм','40-65':'40-65 нм','90 и более':'90 нм и более'};
+const FCK=['нужен уже сейчас','высокая вероятность в будущем','может стать обязательным','возможен, не обязателен'];
+const FMC={'М1':1,'М2':2,'М4':3,'М5':4,'М6':5,'М7':6,'М8':7,'М9':8};
+const FBR={cat:'Категория КД',seg:'Сегмент',mt:'Тип микросхемы',nd:'Диапазон техпроцесса'};
+const FBT={cat:'по категориям КД',seg:'по сегментам',mt:'по типам микросхем',nd:'по диапазонам техпроцесса'};
+const fcDef=()=>({seg:'all',cat:new Set([1,2,3,4]),mt:new Set(FC.MT.filter(m=>!m.x).map(m=>m.id)),eq:new Set(FC.EQ.filter(e=>!e.x).map(e=>e.id)),nd:new Set(FC.ND)});
+const fcS=FC?Object.assign({m:'ch',br:'cat',yr:fcYL,more:false},fcDef()):{};
+/* числа: не более 4 знаков. Единица (тыс., млн, млрд) такая, чтобы в целой части было не больше трех разрядов; один-два разряда: 1 знак после запятой, три разряда: целое.
+   Группа чисел (строка таблицы, ось графика): единица по большинству чисел; число, которое в ней не помещается в 4 знака, переводит группу в единицу крупнее.
+   Точный ноль: «0»; больше нуля, но меньше 0,05 в выбранной единице: «<0,1» */
+const FU=['','тыс.','млн','млрд'];
+const NF0=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:0,useGrouping:false}),NF1=new Intl.NumberFormat('ru-RU',{minimumFractionDigits:1,maximumFractionDigits:1,useGrouping:false});
+const fcK=v=>{let a=Math.abs(v),k=0;while(a>=999.5&&k<3){a/=1000;k++}return k};
+const fcNum=(v,k)=>{if(!v)return '0';const x=v/Math.pow(1000,k),a=Math.abs(x);return a<.05?'<0,1':a>=99.95?NF0.format(x):NF1.format(x)};
+const fcF=v=>{const k=fcK(v);return fcNum(v,k)+(v&&k?' '+FU[k]:'')};
+const fcG=vals=>{const c=[0,0,0,0];vals.forEach(v=>{if(v)c[fcK(v)]++});let k=0,b=0;c.forEach((n,i)=>{if(n&&n>=b){b=n;k=i}});const mx=Math.max(0,...vals.map(Math.abs));while(k<3&&mx/Math.pow(1000,k)>=9999.5)k++;return {k,n:v=>fcNum(v,k),s:v=>fcNum(v,k)+(v&&k?' '+FU[k]:'')}};
+const fcPct=x=>(Math.abs(x)>=.9995?NF0.format(x*100):NF1.format(x*100))+'%';
+const fcCg=a=>a[0]>0&&a[fcN-1]>0?fcPct(Math.pow(a[fcN-1]/a[0],1/(fcN-1))-1):'';
+/* ряды текущей разбивки: ключ, подпись, цвет (цвет закреплен за сущностью и не меняется при фильтрах) */
+function fcSer(){
+if(fcS.br==='cat')return [1,2,3,4].filter(c=>fcS.cat.has(c)).map(c=>({k:c,n:'Категория '+c+': '+FCK[c-1],c:'var(--fk'+c+')'}));
+if(fcS.br==='seg')return [['a','АСУ ТП',1],['o','Отраслевые изделия',2]].filter(s=>fcS.seg==='all'||fcS.seg===s[0]).map(([k,n,i])=>({k,n,c:'var(--fm'+i+')'}));
+if(fcS.br==='mt')return FC.MT.filter(m=>fcS.mt.has(m.id)).map(m=>({k:m.id,n:m.id+' '+m.n,c:FMC[m.id]?'var(--fm'+FMC[m.id]+')':'var(--mute)'}));
+return FC.ND.filter(d=>fcS.nd.has(d)).map(d=>({k:d,n:FCN[d]||d,c:'var(--fk'+(FC.ND.indexOf(d)+1)+')'}));
+}
+/* счет как на листе 10: аппаратура по категории × микросхем на единицу × доля техпроцесса (÷ годных кристаллов для пластин) × индекс роста позиции */
+function fcAgg(){
+const ser=new Map(),eq=new Map(),tot=new Array(fcN).fill(0);
+for(const e of FC.EQ){
+if((fcS.seg!=='all'&&e.s!==fcS.seg)||!fcS.eq.has(e.id))continue;
+const ix=fcIdx[e.id];let ev=null;
+for(let c=1;c<=4;c++){
+const u=e.u[c-1];if(!u||!fcS.cat.has(c))continue;
+FC.MT.forEach((m,mi)=>{
+const k=e.k[mi];if(!k||!fcS.mt.has(m.id))return;
+for(const [d,sh,gd] of m.nd){
+if(!fcS.nd.has(d))continue;
+const v0=u*k*sh/(fcS.m==='wf'?gd:1);
+const key=fcS.br==='cat'?c:fcS.br==='seg'?e.s:fcS.br==='mt'?m.id:d;
+let a=ser.get(key);if(!a)ser.set(key,a=new Array(fcN).fill(0));
+if(!ev)eq.set(e.id,ev=new Array(fcN).fill(0));
+for(let y=0;y<fcN;y++){const v=v0*ix[y];a[y]+=v;ev[y]+=v;tot[y]+=v}
+}
+});
+}
+}
+return {ser,eq,tot};
+}
+/*}fc-core*/
+const fcPlot=$('#fcplot'),fcSvg=$('#fcsvg'),fcTip=$('#fctip');
+let fcR=null,fcL={ml:0,slot:0,W:0},fcHi=-1;
+const fcNice=max=>{if(!(max>0))return {top:1,step:.25};const raw=max/4,p=Math.pow(10,Math.floor(Math.log10(raw))),f=raw/p,step=(f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*p;return {top:Math.ceil(max/step-1e-9)*step,step}};
+const fcMeas=()=>fcS.m==='ch'?'Микросхемы с КД':'Пластины в 200-мм эквиваленте';
+function fcChart(){
+const W=Math.floor(fcPlot.clientWidth);if(!W||!fcR)return;
+fcTipHide();
+const R=fcR,S=fcSer().filter(s=>R.ser.has(s.k)&&R.ser.get(s.k).some(v=>v>0));
+$('#fclg').innerHTML=S.length>1?S.map(s=>`<span><i style="background:${s.c}"></i>${esc(s.n)}</span>`).join(''):'';
+const max=Math.max(...R.tot),H=W<600?290:350,mt=28,mb=30;
+let g='';
+if(!(max>0)){fcSvg.setAttribute('viewBox',`0 0 ${W} ${H}`);fcSvg.setAttribute('height',H);fcSvg.innerHTML=`<text class="fcmsg" x="${W/2}" y="${H/2}" text-anchor="middle">В выбранном срезе потребления нет</text>`;fcL={ml:0,slot:0,W};return}
+const {top,step}=fcNice(max);const ticks=[];for(let k=0;k*step<=top+step/2;k++)ticks.push(k*step);
+const ax=fcG(ticks.slice(1)),ml=Math.max(...ticks.map(t=>ax.s(t).length))*7+14,mr=6,pw=W-ml-mr,ph=H-mt-mb,slot=pw/fcN,bw=Math.min(24,slot*.56),yi=fcS.yr-fcY0;
+const Y=v=>mt+ph-v/top*ph,y0=Math.round(Y(0))+.5;
+for(let i=0;i<fcN;i++)g+=`<rect class="fcband${i===yi?' on':''}" data-b="${i}" x="${ml+i*slot+1}" y="${mt-8}" width="${slot-2}" height="${ph+8}"/>`;
+ticks.slice(1).forEach(t=>{const y=Math.round(Y(t))+.5;g+=`<line class="fcgl" x1="${ml}" x2="${W-mr}" y1="${y}" y2="${y}"/>`});
+ticks.forEach(t=>{g+=`<text class="fcax" x="${ml-8}" y="${Math.round(Y(t))+4}" text-anchor="end">${ax.s(t)}</text>`});
+const tops=[];
+for(let i=0;i<fcN;i++){
+const x=ml+(i+.5)*slot-bw/2;let yb=Y(0);
+const segs=S.map(s=>({s,v:R.ser.get(s.k)[i]})).filter(o=>o.v>0);
+segs.forEach((o,j)=>{const h=o.v/top*ph,yt=yb-h,gp=j?Math.min(2,h/2):0,hh=h-gp;
+if(hh>.2){const r=j===segs.length-1?Math.min(4,hh/2,bw/2):0;
+g+=r>0?`<path d="M${x},${yb-gp}V${yt+r}Q${x},${yt} ${x+r},${yt}H${x+bw-r}Q${x+bw},${yt} ${x+bw},${yt+r}V${yb-gp}Z" style="fill:${o.s.c}"/>`:`<rect x="${x}" y="${yt}" width="${bw}" height="${hh}" style="fill:${o.s.c}"/>`}
+yb=yt});
+tops.push(yb);
+}
+g+=`<line class="fcbl" x1="${ml}" x2="${W-mr}" y1="${y0}" y2="${y0}"/>`;
+const placed=[];
+[yi,fcN-1,0].filter((v,k,a)=>a.indexOf(v)===k).forEach(i=>{const t=fcF(R.tot[i]),w=t.length*7+8,cx=ml+(i+.5)*slot;if(placed.some(p=>Math.abs(p-cx)<w))return;placed.push(cx);let x=cx,an='middle';if(cx+w/2>W){x=cx+bw/2;an='end'}else if(cx-w/2<ml-6){x=cx-bw/2;an='start'}g+=`<text class="fclb" x="${x}" y="${tops[i]-8}" text-anchor="${an}">${t}</text>`});
+const ev2=slot<38;
+fcYrs.forEach((y,i)=>{if(ev2&&i!==yi&&(i%2||Math.abs(i-yi)===1))return;g+=`<text class="fcyr${i===yi?' on':''}" x="${ml+(i+.5)*slot}" y="${H-9}" text-anchor="middle">${y}</text>`});
+for(let i=0;i<fcN;i++)g+=`<rect class="fchit" data-i="${i}" x="${ml+i*slot}" y="0" width="${slot}" height="${H}" tabindex="0" role="button" aria-label="${fcY0+i}: ${esc(fcF(R.tot[i]))}. Выбрать год"/>`;
+fcSvg.setAttribute('viewBox',`0 0 ${W} ${H}`);fcSvg.setAttribute('height',H);fcSvg.innerHTML=g;
+fcL={ml,slot,W};
+}
+function fcTipShow(i){
+const R=fcR;if(!R||!fcL.slot)return;fcHi=i;
+const S=fcSer().filter(s=>R.ser.has(s.k)&&R.ser.get(s.k)[i]>0);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+fcTip.replaceChildren();
+const tv=el('div','fctv');tv.append(el('b',null,fcF(R.tot[i])),' всего');
+fcTip.append(el('div','fctt',String(fcY0+i)),tv);
+S.slice().reverse().forEach(s=>{const r=el('div','fctr'),k=el('i');k.style.background=s.c;r.append(k,el('b',null,fcF(R.ser.get(s.k)[i])),el('span',null,s.n));fcTip.append(r)});
+fcTip.hidden=false;
+const cx=fcL.ml+(i+.5)*fcL.slot,tw=fcTip.offsetWidth;let left=cx+20;if(left+tw>fcL.W)left=Math.max(0,cx-20-tw);
+fcTip.style.left=left+'px';fcTip.style.top='6px';
+fcSvg.querySelectorAll('.fcband').forEach(b=>b.classList.toggle('hov',+b.dataset.b===i));
+}
+function fcTipHide(){fcHi=-1;fcTip.hidden=true;fcSvg.querySelectorAll('.fcband.hov').forEach(b=>b.classList.remove('hov'))}
+function fcYear(i,kb){fcS.yr=fcY0+i;renderFc();if(kb){const h=fcSvg.querySelector(`.fchit[data-i="${i}"]`);if(h)h.focus()}fcTipShow(i)}
+function fcKpi(){
+const t=fcR.tot,a=t[0],b=t[fcN-1],u=fcS.m==='ch'?'шт. микросхем с КД в год':'шт. пластин 200 мм в год';
+const tile=(l,v,s)=>`<div class="fckt"><span>${esc(l)}</span><b>${esc(v)}</b><small>${esc(s)}</small></div>`;
+$('#fck').innerHTML=tile(fcY0+' г., база',fcF(a),u)+tile(fcYL+' г.',fcF(b),a>0?(b>=a?'+':'')+fcPct(b/a-1)+' к '+fcY0+' г.':'')+tile('CAGR '+fcY0+'-'+fcYL,fcCg(t)||'н/д','среднегодовой темп; рост с 2028 г.');
+}
+function fcEq(){
+const R=fcR,yi=fcS.yr-fcY0,box=$('#fceq');
+$('#fct2').textContent='Вклад аппаратуры в '+fcS.yr+' г.';
+$('#fceqn').textContent=fcMeas()+', шт.; позиции без потребления в срезе не показаны.';
+const rows=FC.EQ.filter(e=>R.eq.has(e.id)).map(e=>({e,v:R.eq.get(e.id)[yi]})).filter(o=>o.v>0).sort((a,b)=>b.v-a.v);
+if(!rows.length){box.innerHTML='<p class="note">В выбранном срезе потребления нет.</p>';return}
+const mx=rows[0].v,tot=R.tot[yi],show=fcS.more?rows:rows.slice(0,10);
+box.innerHTML=show.map(o=>`<div class="fer" title="${esc(o.e.id+' '+o.e.n+': '+fcPct(o.v/tot)+' среза')}"><div class="fen"><b>${esc(o.e.id)}</b> ${esc(o.e.n)}</div><div class="feb"><i style="width:calc((100% - 96px) * ${(o.v/mx).toFixed(4)})"></i><span>${fcF(o.v)}</span></div></div>`).join('')+(rows.length>10?`<button type="button" class="fcmore">${fcS.more?'Свернуть до 10':'Показать все ('+rows.length+')'}</button>`:'');
+}
+function fcTable(){
+const R=fcR,yi=fcS.yr-fcY0,z=new Array(fcN).fill(0);
+const rows=fcSer().map(s=>({n:s.n,c:s.c,a:R.ser.get(s.k)||z})).concat([{n:'Всего',a:R.tot,t:1}]);
+/* единица по строке: своя у каждого ряда, по большинству чисел строки; указана справа от названия */
+const un=k=>(k?FU[k]+' ':'')+'шт.';
+$('#fct3').textContent=fcMeas()+' '+FBT[fcS.br]+' в год';
+$('#fctb').innerHTML=`<thead><tr><th><div class="frw"><span>${esc(FBR[fcS.br])}</span><small>единица</small></div></th>${fcYrs.map((y,i)=>`<th${i===yi?' class="on"':''}>${y}</th>`).join('')}<th>CAGR ${fcY0}-${fcYL}</th></tr></thead><tbody>`+rows.map(r=>{const g=fcG(r.a);return `<tr${r.t?' class="tt"':''}><th><div class="frw"><span>${r.c?`<i class="fsw" style="background:${r.c}"></i>`:''}${esc(r.n)}</span><small>${un(g.k)}</small></div></th>${r.a.map((v,i)=>`<td${i===yi?' class="on"':''}>${g.n(v)}</td>`).join('')}<td>${fcCg(r.a)}</td></tr>`}).join('')+'</tbody>';
+}
+function fcSync(){
+document.querySelectorAll('[data-fm]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.fm===fcS.m)));
+document.querySelectorAll('[data-fsg]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.fsg===fcS.seg)));
+document.querySelectorAll('[data-fc]').forEach(b=>b.setAttribute('aria-pressed',String(fcS.cat.has(+b.dataset.fc))));
+document.querySelectorAll('[data-fb]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.fb===fcS.br)));
+document.querySelectorAll('#v-fc .fdd').forEach(d=>{const k=d.dataset.k,set=fcS[k];let n=0,t=0;
+d.querySelectorAll('[data-g]').forEach(x=>{x.hidden=k==='eq'&&fcS.seg!=='all'&&x.dataset.g!==fcS.seg});
+d.querySelectorAll('label[data-v]').forEach(l=>{const i=l.querySelector('input');i.checked=!i.disabled&&set.has(l.dataset.v);if(!l.hidden&&!i.disabled){t++;if(i.checked)n++}});
+d.querySelector('summary').textContent=n===t?(k==='eq'?'Вся':'Все')+' ('+t+')':n+' из '+t;
+});
+}
+function renderFc(){
+if(!FC)return;
+fcR=fcAgg();fcSync();fcKpi();
+$('#fct1').textContent=fcMeas()+' по годам, шт.';
+fcChart();fcEq();fcTable();
+}
+function fcDd(id,items,grp){
+let h='<div class="fddb"><button type="button" data-all="1">Выбрать все</button><button type="button" data-all="0">Снять все</button></div>',g=null;
+for(const it of items){
+if(grp&&it.g!==g){g=it.g;h+=`<h4 data-g="${g}">${esc(grp[g])}</h4>`}
+h+=`<label data-v="${esc(it.id)}"${it.g?` data-g="${it.g}"`:''}${it.x?' class="dis"':''}><input type="checkbox"${it.x?' disabled':''}><span>${esc(it.n)}</span>${it.x||it.d?`<small>${esc(it.x||it.d)}</small>`:''}</label>`;
+}
+$('#'+id).querySelector('.fddp').innerHTML=h;
+}
+if(!FC)$('#t-fc').hidden=true;
+else{
+$('#fcsrc').textContent=`Прогноз годового потребления микросхем с КД (корнем доверия) в ${fcY0}-${fcYL} гг.`;
+$('#fccat').innerHTML=FC.CAT.map(([c,t])=>`<button type="button" data-fc="${c}" aria-pressed="true" title="${esc('Категория '+c+': '+t)}">${c}</button>`).join('');
+fcDd('fdmt',FC.MT.map(m=>({id:m.id,n:m.id+' '+m.n,d:m.d,x:m.x})));
+fcDd('fdeq',FC.EQ.map(e=>({id:e.id,n:e.id+' '+e.n,x:e.x,g:e.s})),{a:'АСУ ТП (А1-А20)',o:'Отраслевые изделия (А21-А29)'});
+fcDd('fdnd',FC.ND.map(d=>({id:d,n:FCN[d]||d})));
+const li=a=>a.map(t=>`<li>${esc(t)}</li>`).join('');
+$('#fcn').innerHTML=`<div><h3>Шкала категорий КД (лист 5)</h3><ol>${FC.CAT.map(([c,t])=>`<li><i class="fsw" style="background:var(--fk${c})"></i>${esc(t)}</li>`).join('')}</ol></div><div><h3>Как считается (лист 10)</h3><ul>${li(FC.NT.calc)}</ul></div><div><h3>Не учтено в прогнозе</h3><ul>${li(FC.NT.miss)}</ul></div><p class="fcab">Обозначения: КД: корень доверия; CAGR: среднегодовой темп роста; МК: микроконтроллер; СКЗИ: средство криптографической защиты информации; ЗОКИИ: значимые объекты критической информационной инфраструктуры; БАС: беспилотные авиационные системы.</p>`;
+$('#v-fc').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
+if(b.dataset.fm){fcS.m=b.dataset.fm;renderFc()}
+else if(b.dataset.fsg){fcS.seg=b.dataset.fsg;renderFc()}
+else if(b.dataset.fc){const c=+b.dataset.fc;fcS.cat.has(c)?fcS.cat.delete(c):fcS.cat.add(c);renderFc()}
+else if(b.dataset.fb){fcS.br=b.dataset.fb;renderFc()}
+else if(b.classList.contains('fcmore')){fcS.more=!fcS.more;fcEq()}
+else if(b.id==='fcrst'){Object.assign(fcS,fcDef());renderFc()}
+});
+document.querySelectorAll('#v-fc .fdd').forEach(d=>{
+const set=()=>fcS[d.dataset.k];
+d.addEventListener('change',ev=>{const l=ev.target.closest('label[data-v]');if(!l)return;ev.target.checked?set().add(l.dataset.v):set().delete(l.dataset.v);renderFc()});
+d.addEventListener('click',ev=>{const b=ev.target.closest('[data-all]');if(!b)return;d.querySelectorAll('label[data-v]').forEach(l=>{if(l.hidden||l.querySelector('input').disabled)return;b.dataset.all==='1'?set().add(l.dataset.v):set().delete(l.dataset.v)});renderFc()});
+d.addEventListener('toggle',()=>{if(!d.open)return;document.querySelectorAll('#v-fc .fdd[open]').forEach(o=>{if(o!==d)o.open=false});const p=d.querySelector('.fddp');p.style.left='0';const r=p.getBoundingClientRect();if(r.right>innerWidth-8)p.style.left=Math.round(innerWidth-8-r.right)+'px'});
+});
+document.addEventListener('pointerdown',ev=>{if(!ev.target.closest('#v-fc .fdd'))document.querySelectorAll('#v-fc .fdd[open]').forEach(o=>{o.open=false});if(fcHi>=0&&!ev.target.closest('#fcsvg'))fcTipHide()});
+document.addEventListener('keydown',ev=>{if(ev.key!=='Escape')return;document.querySelectorAll('#v-fc .fdd[open]').forEach(o=>{o.open=false;o.querySelector('summary').focus()})});
+fcSvg.addEventListener('pointermove',ev=>{const h=ev.target.closest('.fchit');if(!h){if(fcHi>=0)fcTipHide();return}const i=+h.dataset.i;if(i!==fcHi)fcTipShow(i)});
+fcSvg.addEventListener('pointerleave',fcTipHide);
+fcSvg.addEventListener('click',ev=>{const h=ev.target.closest('.fchit');if(h)fcYear(+h.dataset.i,false)});
+fcSvg.addEventListener('focusin',ev=>{const h=ev.target.closest('.fchit');if(h)fcTipShow(+h.dataset.i)});
+fcSvg.addEventListener('focusout',fcTipHide);
+fcSvg.addEventListener('keydown',ev=>{const h=ev.target.closest('.fchit');if(h&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();fcYear(+h.dataset.i,true)}});
+new ResizeObserver(()=>{if(st.tab==='fc')fcChart()}).observe(fcPlot);
+}
+
 /* запуск */
 const navRO=new ResizeObserver(()=>{if(st.tab==='nav')drawWires()});navRO.observe(cols);
 new IntersectionObserver(en=>{document.body.classList.toggle('navvis',en[0].isIntersecting)}).observe($('#v-nav'));
@@ -727,6 +1035,8 @@ window.addEventListener('hashchange',()=>{const h=decodeURIComponent(location.ha
 const h0=decodeURIComponent(location.hash.slice(1));if(byId[h0])st.sel=h0;
 if(matchMedia('(max-width:1399px)').matches)card.classList.add('min');
 sheet();renderDate();renderCols();renderCard();
+/* первая вкладка: потребление микросхем с КД; ссылка на сущность (#id) открывает навигатор */
+showTab(byId[h0]||!FC?'nav':'fc');
 }
 </script>
 </body>
